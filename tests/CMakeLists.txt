@@ -7,6 +7,13 @@ FetchContent_Declare(
     FIND_PACKAGE_ARGS NAMES GTest
 )
 
+option(ENABLE_COVERAGE "Enable coverage reporting" OFF)
+
+if(ENABLE_COVERAGE)
+    add_compile_options(--coverage -O0 -g)
+    add_link_options(--coverage)
+endif()
+
 # Prevent overriding the parent project's compiler/linker
 # settings on Windows
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
@@ -25,6 +32,7 @@ add_executable(
     split_ut.cpp
     transform_ut.cpp
     write_ut.cpp
+    mine_total_ut.cpp
 )
 
 target_link_libraries(

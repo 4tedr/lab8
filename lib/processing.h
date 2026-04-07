@@ -1,15 +1,20 @@
 #pragma once
 
-#include <optional>
+#include "Pipeline.hpp"
 
-template <typename Key, typename Value>
-struct KV {
-	Key key;
-	Value value;
-};
+#include "AsDataFlow.hpp"
+#include "Dir.hpp"
 
-template <typename Base, typename Joined>
-struct JoinResult {
-	Base base;
-	std::optional<Joined> joined;
-};
+#include "DropNullopt.hpp"
+#include "Filter.hpp"
+#include "OpenFiles.hpp"
+#include "Split.hpp"
+#include "Transform.hpp"
+
+#include "AggregateByKey.hpp"
+#include "Join.hpp"
+#include "SplitExpected.hpp"
+
+#include "AsVector.hpp"
+#include "Out.hpp"
+#include "Write.hpp"
